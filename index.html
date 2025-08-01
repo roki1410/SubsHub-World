@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VideoHub - Tu plataforma de videos</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dark-mode.css" id="dark-mode-style" disabled>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header con buscador -->
+    <header class="header">
+        <div class="header-left">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">
+                <i class="fab fa-youtube"></i>
+                <span>VideoHub</span>
+            </div>
+        </div>
+        
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Buscar videos...">
+            <button id="searchButton"><i class="fas fa-search"></i></button>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+        
+        <div class="header-right">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+            <div class="user-profile">
+                <img src="images/profile-pics/default.jpg" alt="Perfil">
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar con categorías -->
+    <aside class="sidebar" id="sidebar">
+        <nav class="sidebar-nav">
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Principal</h3>
+                <ul>
+                    <li class="active"><a href="#"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#"><i class="fas fa-fire"></i> Tendencias</a></li>
+                    <li><a href="#"><i class="fas fa-subscription"></i> Suscripciones</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Categorías</h3>
+                <ul>
+                    <li><a href="#" data-category="morena"><i class="fas fa-user"></i> Morena</a></li>
+                    <li><a href="#" data-category="latina"><i class="fas fa-globe-americas"></i> Latina</a></li>
+                    <li><a href="#" data-category="ingles"><i class="fas fa-language"></i> Inglés</a></li>
+                    <li><a href="#" data-category="espanol"><i class="fas fa-language"></i> Español</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Actores Populares</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-star"></i> Actor 1</a></li>
+                    <li><a href="#"><i class="fas fa-star"></i> Actor 2</a></li>
+                    <li><a href="#"><i class="fas fa-star"></i> Actor 3</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3 class="sidebar-title">Configuración</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-cog"></i> Configuración</a></li>
+                    <li><a href="#"><i class="fas fa-history"></i> Historial</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Ver más tarde</a></li>
+                    <li><a href="#"><i class="fas fa-thumbs-up"></i> Videos que me gustan</a></li>
+                </ul>
+            </div>
+        </nav>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="main-content">
+        <div class="video-grid" id="videoGrid">
+            <!-- Videos se cargarán aquí dinámicamente -->
+        </div>
+    </main>
+
+    <!-- Reproductor de video (se muestra cuando se selecciona un video) -->
+    <div class="video-player-overlay" id="videoPlayerOverlay">
+        <div class="video-player-container">
+            <div class="video-player-header">
+                <button class="close-player" id="closePlayer"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="video-player">
+                <video controls id="mainVideoPlayer">
+                    <source src="" type="video/mp4">
+                    Tu navegador no soporta el elemento de video.
+                </video>
+                <div class="video-controls">
+                    <button class="control-btn" id="playPauseBtn"><i class="fas fa-play"></i></button>
+                    <button class="control-btn" id="rewindBtn"><i class="fas fa-backward"></i> 5s</button>
+                    <button class="control-btn" id="forwardBtn"><i class="fas fa-forward"></i> 5s</button>
+                    <button class="control-btn" id="nextVideoBtn">Siguiente <i class="fas fa-step-forward"></i></button>
+                    <button class="control-btn like-btn" id="likeBtn"><i class="far fa-thumbs-up"></i></button>
+                    <button class="control-btn save-btn" id="saveBtn"><i class="far fa-bookmark"></i> Guardar</button>
+                </div>
+            </div>
+            <div class="video-info">
+                <h2 id="videoPlayerTitle"></h2>
+                <div class="video-stats">
+                    <span id="videoViews"></span>
+                    <span id="videoLikes"></span>
+                </div>
+                <div class="video-description" id="videoDescription"></div>
+                <div class="video-tags" id="videoTags"></div>
+                <div class="video-actors">
+                    <h3>Actores:</h3>
+                    <div class="actors-list" id="actorsList"></div>
+                </div>
+                <div class="video-channel">
+                    <h3>Canal:</h3>
+                    <div class="channel-info" id="channelInfo"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+    <script src="scripts/search.js"></script>
+    <script src="scripts/dark-mode.js"></script>
+</body>
+</html>

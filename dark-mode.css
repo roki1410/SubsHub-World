@@ -1,0 +1,38 @@
+[data-theme="dark"] {
+    --primary-color: #ff4d4d;
+    --secondary-color: #202020;
+    --text-color: #f1f1f1;
+    --light-text: #aaa;
+    --bg-color: #121212;
+    --sidebar-bg: #181818;
+    --hover-color: #333;
+    --border-color: #444;
+}
+
+[data-theme="dark"] .video-card:hover {
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .search-container input {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    border-color: var(--secondary-color);
+}
+
+[data-theme="dark"] .search-container button {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .search-results {
+    background-color: var(--secondary-color);
+    border-color: var(--hover-color);
+}
+
+[data-theme="dark"] .search-result-item {
+    border-bottom-color: var(--hover-color);
+}
+
+[data-theme="dark"] .theme-toggle i.fa-moon::before {
+    content: "\f185"; /* Cambia a sol */
+}
